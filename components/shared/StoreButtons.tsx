@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/site";
+
 function AppleIcon() {
   return (
     <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden>
@@ -17,6 +19,8 @@ function PlayIcon() {
   );
 }
 
+const APP_LINK = siteConfig.appDownloadUrl;
+
 export function StoreButtons({ variant = "dark" }: { variant?: "dark" | "light" }) {
   const base =
     "inline-flex items-center gap-3 rounded-xl px-5 py-3 transition-all hover:-translate-y-0.5";
@@ -27,14 +31,14 @@ export function StoreButtons({ variant = "dark" }: { variant?: "dark" | "light" 
 
   return (
     <div className="flex flex-wrap gap-3">
-      <a href="#download" className={`${base} ${style}`}>
+      <a href={APP_LINK} target="_blank" rel="noopener noreferrer" className={`${base} ${style}`}>
         <AppleIcon />
         <span className="flex flex-col leading-tight text-left">
           <span className="text-[10px] opacity-70">Download on the</span>
           <span className="text-sm font-semibold">App Store</span>
         </span>
       </a>
-      <a href="#download" className={`${base} ${style}`}>
+      <a href={APP_LINK} target="_blank" rel="noopener noreferrer" className={`${base} ${style}`}>
         <PlayIcon />
         <span className="flex flex-col leading-tight text-left">
           <span className="text-[10px] opacity-70">Get it on</span>

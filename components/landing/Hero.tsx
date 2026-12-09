@@ -1,10 +1,10 @@
 import { ArrowRight, Car, ShieldCheck, Wallet } from "lucide-react";
 import { PhoneMockup } from "./PhoneMockup";
-import { StoreButtons } from "./StoreButtons";
+import { StoreButtons } from "@/components/shared/StoreButtons";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 sm:pt-36 lg:pb-28">
+    <section className="relative overflow-hidden pt-12 pb-20 sm:pt-20 lg:pb-28">
       {/* backdrop */}
       <div className="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_75%)]" />
       <div className="absolute -top-40 right-[-10%] -z-10 size-[560px] rounded-full bg-brand-200/50 blur-3xl" />

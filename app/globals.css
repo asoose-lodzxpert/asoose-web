@@ -22,6 +22,8 @@
   --color-accent-600: #c98617;
 
   --color-ink: #0b1620;
+  /* Page background behind white cards on shopping pages. */
+  --color-canvas: #f3f6f8;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
@@ -74,4 +76,32 @@ details summary::-webkit-details-marker {
   .animate-float-slow {
     animation: none;
   }
+}
+
+/* ── Motion ─────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-in { animation: fade-up 0.2s ease-out; }
+dialog.dialog-pop[open] { animation: pop-in 0.2s ease-out; }
+dialog.dialog-sheet[open] { animation: slide-in-right 0.28s cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* Horizontal carousels: scroll without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in,
+  dialog.dialog-pop[open],
+  dialog.dialog-sheet[open] { animation: none; }
 }

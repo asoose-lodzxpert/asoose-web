@@ -1,4 +1,4 @@
-import { StoreButtons } from "./StoreButtons";
+import { StoreButtons } from "@/components/shared/StoreButtons";
 
 export function DownloadCTA() {
   return (

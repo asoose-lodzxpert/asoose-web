@@ -1,3 +1,4 @@
+import { Container } from "@/components/ui/Container";
 import { ArrowRight, Bike, Building2, Car, Store } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
@@ -31,7 +32,7 @@ const partners = [
 export function Partners() {
   return (
     <section id="partners" className="scroll-mt-20 bg-slate-50 py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             align="left"
@@ -68,7 +69,7 @@ export function Partners() {
             </article>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

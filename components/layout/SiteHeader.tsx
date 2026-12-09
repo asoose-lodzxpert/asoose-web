@@ -1,101 +1,146 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { Logo } from "./Logo";
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Package, Search, ShoppingBag, UserRound } from "lucide-react";
+import { useAuth } from "@/lib/auth/auth-provider";
+import { useCart } from "@/lib/cart/cart-provider";
+import { routes } from "@/lib/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Logo } from "@/components/shared/Logo";
+import { SearchBox } from "@/components/shop/SearchBox";
+import { CityPicker } from "./CityPicker";
 
-const links = [
+export function SiteHeader() {
+  const { status } = useAuth();
+  const cart = useCart();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const signedIn = status === "authenticated";
+  const onSearchPage = pathname.startsWith("/search");
+
+  if (pathname === routes.home) return <LandingHeader signedIn={signedIn} />;
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
+      <Container className="flex h-16 items-center gap-2 sm:gap-4">
+        <Logo href={routes.shop} wordmarkClassName="hidden sm:inline" />
+        <CityPicker className="min-w-0" />
+
+        <SearchBox
+          className="mx-auto hidden w-full max-w-md md:block"
+          defaultValue={onSearchPage ? (searchParams.get("q") ?? "") : ""}
+        />
+
+        <div className="ml-auto flex items-center gap-1 sm:gap-2 md:ml-0">
+          {!onSearchPage && (
+            <Link
+              href="/search/"
+              className="grid size-10 place-items-center rounded-full text-slate-700 hover:bg-slate-100 md:hidden"
+              aria-label="Search"
+            >
+              <Search className="size-5" />
+            </Link>
+          )}
+
+          <Link
+            href={routes.send}
+            className="inline-flex h-10 items-center gap-2 rounded-full px-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 lg:px-3"
+            aria-label="Send a package"
+          >
+            <Package className="size-5" aria-hidden />
+            <span className="hidden lg:inline">Send a package</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => cart.setDrawerOpen(true)}
+            className="relative grid size-10 place-items-center rounded-full text-slate-700 hover:bg-slate-100"
+            aria-label={`Cart, ${cart.itemCount} item${cart.itemCount === 1 ? "" : "s"}`}
+          >
+            <ShoppingBag className="size-5" />
+            {cart.itemCount > 0 && (
+              <span className="absolute right-0.5 top-0.5 grid min-w-[1.125rem] place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold leading-[1.125rem] text-white">
+                {cart.itemCount}
+              </span>
+            )}
+          </button>
+
+          {signedIn ? (
+            <Link
+              href={routes.account}
+              className="grid size-10 place-items-center rounded-full text-slate-700 hover:bg-slate-100"
+              aria-label="My account"
+            >
+              <UserRound className="size-5" />
+            </Link>
+          ) : (
+            <>
+              <ButtonLink href={routes.login} variant="ghost" size="sm" className="hidden sm:inline-flex">
+                Log in
+              </ButtonLink>
+              <ButtonLink href={routes.signup} size="sm" className="hidden sm:inline-flex">
+                Sign up
+              </ButtonLink>
+              <Link
+                href={routes.login}
+                className="grid size-10 place-items-center rounded-full text-slate-700 hover:bg-slate-100 sm:hidden"
+                aria-label="Log in"
+              >
+                <UserRound className="size-5" />
+              </Link>
+            </>
+          )}
+        </div>
+      </Container>
+    </header>
+  );
+}
+
+const landingNav = [
   { href: "#services", label: "Services" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#partners", label: "Partners" },
   { href: "#faq", label: "FAQ" },
 ];
 
-export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
+/** The landing page tells the Asoose story; its header points to sections and to ordering. */
+function LandingHeader({ signedIn }: { signedIn: boolean }) {
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "bg-white/85 backdrop-blur-xl border-b border-slate-200/70"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
+      <Container className="flex h-16 items-center gap-4">
         <Logo />
-
-        <ul className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-sm font-medium text-slate-600 transition-colors hover:text-ink"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#partners"
-            className="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:text-ink"
-          >
-            Become a partner
-          </a>
-          <a
-            href="#download"
-            className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-500/30 transition-all hover:bg-brand-600"
-          >
-            Get the app
-          </a>
-        </div>
-
-        <button
-          type="button"
-          className="-mr-2 rounded-lg p-2 text-slate-700 md:hidden"
-          onClick={() => setOpen((o) => !o)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X className="size-6" /> : <Menu className="size-6" />}
-        </button>
-      </nav>
-
-      {open && (
-        <div className="border-t border-slate-200/70 px-4 pb-6 pt-2 md:hidden">
-          <ul className="flex flex-col">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-slate-700"
-                >
-                  {l.label}
+        <nav aria-label="Sections" className="mx-auto hidden md:block">
+          <ul className="flex items-center gap-8">
+            {landingNav.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="text-sm font-medium text-slate-600 transition-colors hover:text-ink">
+                  {link.label}
                 </a>
               </li>
             ))}
           </ul>
-          <a
-            href="#download"
-            onClick={() => setOpen(false)}
-            className="mt-3 block rounded-full bg-brand-500 px-5 py-3 text-center text-sm font-semibold text-white"
-          >
-            Get the app
-          </a>
+        </nav>
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
+          {signedIn ? (
+            <Link
+              href={routes.account}
+              className="grid size-10 place-items-center rounded-full text-slate-700 hover:bg-slate-100"
+              aria-label="My account"
+            >
+              <UserRound className="size-5" />
+            </Link>
+          ) : (
+            <ButtonLink href={routes.login} variant="ghost" size="sm" className="hidden sm:inline-flex">
+              Log in
+            </ButtonLink>
+          )}
+          <ButtonLink href={routes.shop} size="sm">
+            Order online
+          </ButtonLink>
         </div>
-      )}
+      </Container>
     </header>
   );
 }

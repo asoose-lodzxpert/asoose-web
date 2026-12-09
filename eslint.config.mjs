@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copies of the static export prepared for upload.
+    "asoose-web-go54/**",
   ]),
 ]);
 
