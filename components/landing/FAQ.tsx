@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 
-const faqs = [
+export const faqs = [
   {
     q: "What can I do with Asoose?",
     a: "Order food from restaurants, shop groceries and pharmacy items, book rides, send parcels and reserve hotels or short-lets — all from one app with one wallet.",

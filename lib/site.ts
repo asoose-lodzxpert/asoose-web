@@ -4,7 +4,18 @@ export const siteConfig = {
   description:
     "Order food and groceries, book rides, send parcels, reserve stays and pay with one secure wallet. Asoose brings your everyday essentials together.",
   appDownloadUrl: "https://onelink.to/8w37fy",
+  legalName: "Asoose Technologies Ltd",
+  supportEmail: "support@asoose.ng",
+  /** Same support line as the app's WHATSAPP_SUPPORT_NUMBER. */
+  whatsAppNumber: "+2348061966145",
+  whatsAppDisplay: "+234 806 196 6145",
+  address: "Suite B17 Musty Global Plaza, Old GRA, Maiduguri",
 } as const;
+
+/** WhatsApp chat link with the app's opening message. */
+export const whatsAppUrl = `https://wa.me/${siteConfig.whatsAppNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
+  "Hello Asoose Support, I need help with my account or a service.",
+)}`;
 
 export const routes = {
   home: "/",
@@ -25,6 +36,13 @@ export const routes = {
   rides: "/rides",
   stays: "/stays",
   stayBookings: "/stays/bookings",
+  about: "/about",
+  careers: "/careers",
+  contact: "/contact",
+  help: "/help",
+  terms: "/terms",
+  privacy: "/privacy",
+  refunds: "/refunds",
 } as const;
 
 /**
@@ -59,20 +77,37 @@ export const links = {
 export const footerNav = [
   {
     title: "Services",
-    links: ["Food delivery", "Rides", "Parcels", "Grocery & pharmacy", "Stays"],
-  },
-  {
-    title: "Partners",
-    links: ["Become a vendor", "Become a rider", "Become a driver", "List a property"],
+    links: [
+      { label: "Food delivery", href: links.vendors("RESTAURANT") },
+      { label: "Rides", href: routes.ride },
+      { label: "Parcels", href: routes.send },
+      { label: "Groceries", href: links.vendors("GROCERY") },
+      { label: "Pharmacy", href: links.vendors("PHARMACY") },
+      { label: "Stays", href: routes.stays },
+    ],
   },
   {
     title: "Company",
-    links: ["About us", "Careers", "Contact", "Help centre"],
+    links: [
+      { label: "About us", href: routes.about },
+      { label: "Careers", href: routes.careers },
+      { label: "Contact", href: routes.contact },
+      { label: "Help centre", href: routes.help },
+    ],
   },
   {
     title: "Legal",
-    links: ["Terms of service", "Privacy policy", "Refund policy"],
+    links: [
+      { label: "Terms of service", href: routes.terms },
+      { label: "Privacy policy", href: routes.privacy },
+      { label: "Refund policy", href: routes.refunds },
+    ],
   },
 ] as const;
 
-export const socialLinks = ["Instagram", "X", "LinkedIn"] as const;
+/** Social profiles; an entry without an href is hidden until it's filled in. */
+export const socialLinks: { label: string; href?: string }[] = [
+  { label: "Instagram" },
+  { label: "X" },
+  { label: "LinkedIn" },
+];

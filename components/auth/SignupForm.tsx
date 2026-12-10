@@ -149,11 +149,11 @@ export function SignupForm() {
 
           <p className="text-center text-xs leading-relaxed text-slate-500">
             By creating an account, you agree to our{" "}
-            <a href="#" className="underline underline-offset-2 hover:text-slate-700">
+            <a href={routes.terms} target="_blank" className="underline underline-offset-2 hover:text-slate-700">
               Terms of Service
             </a>{" "}
             and{" "}
-            <a href="#" className="underline underline-offset-2 hover:text-slate-700">
+            <a href={routes.privacy} target="_blank" className="underline underline-offset-2 hover:text-slate-700">
               Privacy Policy
             </a>
             .
