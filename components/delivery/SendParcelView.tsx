@@ -28,7 +28,7 @@ import type { PaymentMethod } from "@/lib/api/orders";
 import { MAX_DROPOFFS, type ParcelPlace, type ParcelQuote, type ParcelSize } from "@/lib/api/parcels";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { contactsError, scheduleError, useSendParcel } from "@/lib/delivery/use-send-parcel";
-import { formatNaira } from "@/lib/format";
+import { formatNaira, toLocalInput } from "@/lib/format";
 import { links, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/ui/Alert";
@@ -45,12 +45,6 @@ const STEPS = ["Route", "People", "Confirm"] as const;
 type PickerTarget = { kind: "pickup" } | { kind: "dropoff"; index: number } | { kind: "new" };
 
 const SIZE_ICON: Record<ParcelSize, typeof Package> = { SMALL: Package, MEDIUM: ShoppingBag, LARGE: Truck };
-
-/** `<input type="datetime-local">` value for a date, in local time. */
-function toLocalInput(date: Date) {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-}
 
 /** Rendered inside <RequireAuth>: quotes need a signed-in customer. */
 export function SendParcelView() {

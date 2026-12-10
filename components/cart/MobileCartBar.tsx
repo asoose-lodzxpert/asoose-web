@@ -11,11 +11,11 @@ export function MobileCartBar() {
   const cart = useCart();
   const pathname = usePathname();
 
-  // Detail pages and the delivery flow pin their own action bar in the same spot.
+  // Detail pages and the delivery, ride and stay flows pin their own action bar in the same spot.
   const hidden =
     cart.itemCount === 0 ||
     cart.drawerOpen ||
-    [routes.checkout, "/dish", "/product", routes.send, "/delivery", "/track"].some((path) =>
+    [routes.checkout, "/dish", "/product", routes.send, "/delivery", "/track", routes.ride, "/stay/checkout", "/stay/booking"].some((path) =>
       pathname.startsWith(path),
     );
   if (hidden) return null;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BadgeCheck, ChevronRight, LogOut, Package, Receipt, Send, Wallet } from "lucide-react";
+import { BadgeCheck, BedDouble, Car, ChevronRight, LogOut, Package, Receipt, Send, Wallet } from "lucide-react";
 import { walletApi } from "@/lib/api/addresses";
 import { usersApi } from "@/lib/api/users";
 import { useAuth } from "@/lib/auth/auth-provider";
@@ -86,9 +86,11 @@ export function AccountOverview() {
         )}
 
         {/* Quick links */}
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           <QuickLink href={routes.orders} icon={<Receipt className="size-5" aria-hidden />} title="My orders" text="Food & shopping" />
           <QuickLink href={routes.deliveries} icon={<Package className="size-5" aria-hidden />} title="My deliveries" text="Packages you sent" />
+          <QuickLink href={routes.rides} icon={<Car className="size-5" aria-hidden />} title="My rides" text="Trips you booked" />
+          <QuickLink href={routes.stayBookings} icon={<BedDouble className="size-5" aria-hidden />} title="My stays" text="Hotel & apartment bookings" />
           <QuickLink href={routes.send} icon={<Send className="size-5" aria-hidden />} title="Send a package" text="Book a rider" />
           <div className="flex flex-col gap-3 rounded-2xl bg-ink p-4 text-white">
             <span className="grid size-10 place-items-center rounded-full bg-white/10">

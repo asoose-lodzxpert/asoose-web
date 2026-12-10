@@ -97,14 +97,22 @@ function RouteStop({ icon, label, address, note }: { icon: React.ReactNode; labe
   );
 }
 
-export function RiderCard({ rider, showPhone }: { rider: ParcelRider; showPhone: boolean }) {
+export function RiderCard({
+  rider,
+  showPhone,
+  title = "Your rider",
+}: {
+  rider: ParcelRider;
+  showPhone: boolean;
+  title?: string;
+}) {
   return (
     <div className="flex items-center gap-3 rounded-3xl bg-white p-5 ring-1 ring-slate-200/80">
       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-500 text-lg font-bold text-white">
         {rider.name.charAt(0).toUpperCase() || "R"}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Your rider</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{title}</p>
         <p className="truncate font-semibold text-ink">{rider.name}</p>
         <p className="flex items-center gap-1.5 text-sm text-slate-500">
           {rider.vehicleType && <span>{rider.vehicleType.charAt(0) + rider.vehicleType.slice(1).toLowerCase()}</span>}

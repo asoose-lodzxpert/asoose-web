@@ -91,9 +91,9 @@ export function Services() {
                 <p className="mt-1 text-3xl font-bold tracking-tight">₦48,250.00</p>
                 <div className="mt-5 space-y-3 text-sm">
                   {[
-                    ["Ride to Victoria Island", "−₦3,400"],
+                    ["Ride to Monday Market", "−₦3,400"],
                     ["Wallet top-up", "+₦25,000"],
-                    ["Parcel to Ikeja", "−₦2,100"],
+                    ["Parcel to Bulumkutu", "−₦2,100"],
                   ].map(([label, amount]) => (
                     <div key={label} className="flex justify-between text-white/80">
                       <span>{label}</span>

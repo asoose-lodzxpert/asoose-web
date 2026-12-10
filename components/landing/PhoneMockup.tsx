@@ -35,7 +35,7 @@ export function PhoneMockup() {
               <div>
                 <p className="text-[11px] text-white/70">Deliver to</p>
                 <p className="flex items-center gap-1 text-sm font-semibold">
-                  <MapPin className="size-3.5" /> Lekki Phase 1
+                  <MapPin className="size-3.5" /> Old GRA, Maiduguri
                 </p>
               </div>
               <span className="grid size-8 place-items-center rounded-full bg-white/15">
@@ -45,7 +45,7 @@ export function PhoneMockup() {
             <p className="mt-4 text-lg font-bold leading-snug">
               What do you need
               <br />
-              today, Ada?
+              today, Dauda?
             </p>
             <div className="mt-3 flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-slate-400">
               <Search className="size-4" />
