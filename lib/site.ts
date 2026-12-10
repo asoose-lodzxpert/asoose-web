@@ -21,6 +21,10 @@ export const routes = {
   /** Send a package: pickup, one or more drop-offs, pay. */
   send: "/send",
   deliveries: "/deliveries",
+  ride: "/ride",
+  rides: "/rides",
+  stays: "/stays",
+  stayBookings: "/stays/bookings",
 } as const;
 
 /**
@@ -43,6 +47,13 @@ export const links = {
   deliveryBatch: (batchId: string) => `/delivery/?batch=${encodeURIComponent(batchId)}`,
   /** Public tracking page; safe to share with the recipient. */
   track: (trackingId: string) => `/track/?id=${encodeURIComponent(trackingId)}`,
+  ride: (id: string) => `/ride/trip/?id=${encodeURIComponent(id)}`,
+  stay: (id: string, query?: Record<string, string | number | undefined>) => {
+    const q = new URLSearchParams({ id });
+    Object.entries(query ?? {}).forEach(([k, v]) => v !== undefined && v !== "" && q.set(k, String(v)));
+    return `/stay/?${q.toString()}`;
+  },
+  stayBooking: (id: string) => `/stay/booking/?id=${encodeURIComponent(id)}`,
 } as const;
 
 export const footerNav = [

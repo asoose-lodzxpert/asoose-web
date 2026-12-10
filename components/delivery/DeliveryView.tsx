@@ -12,6 +12,7 @@ import {
   FINAL_PARCEL_STATUSES,
   parcelsApi,
   type Parcel,
+  type ParcelAddress,
 } from "@/lib/api/parcels";
 import { formatDateTime, formatNaira } from "@/lib/format";
 import { links, routes } from "@/lib/site";
@@ -21,6 +22,8 @@ import { Container } from "@/components/ui/Container";
 import { Dialog } from "@/components/ui/Dialog";
 import { PageSpinner } from "@/components/ui/Spinner";
 import { NotFoundState } from "@/components/shop/NotFoundState";
+import { LiveTripMap } from "@/components/maps/LiveTripMap";
+import { useLiveTracking } from "@/lib/realtime/live-tracking";
 import { addressLine, ParcelRoute, ParcelStatusBadge, ParcelTimeline, RiderCard, ShareTrackingButton } from "./ParcelParts";
 import { isCancelled, parcelStatusLabel, parcelStepIndex, sizeLabel } from "./parcel-status";
 
@@ -77,6 +80,8 @@ function VerifyPayment({ reference }: { reference: string }) {
 const unpaidCard = (p: { paymentMethod: string | null; paymentStatus: string | null }) =>
   p.paymentMethod === "CARD" && (p.paymentStatus ?? "").toUpperCase() === "PENDING";
 
+const toLatLng = (a: ParcelAddress | null) => (a ? { lat: a.latitude, lng: a.longitude } : null);
+
 function ParcelDetails({ id }: { id: string }) {
   const queryClient = useQueryClient();
   const { data: parcel, error, isPending } = useQuery({
@@ -86,6 +91,14 @@ function ParcelDetails({ id }: { id: string }) {
       query.state.data && FINAL_PARCEL_STATUSES.has(query.state.data.status) ? false : POLL_MS,
   });
   const [cancelling, setCancelling] = useState(false);
+  const live = Boolean(parcel) && !(parcel && FINAL_PARCEL_STATUSES.has(parcel.status));
+  const tracking = live && Boolean(parcel?.rider);
+  // Socket: live rider position, plus a refetch whenever the delivery changes
+  // (joined before a rider is assigned, so the assignment itself arrives live).
+  const { location, connected } = useLiveTracking("parcel", id, {
+    enabled: live,
+    onChange: () => void queryClient.invalidateQueries({ queryKey: ["parcel", id] }),
+  });
 
   if (error instanceof ApiError && [400, 403, 404].includes(error.status)) return notFound;
   if (isPending || !parcel) return <PageSpinner />;
@@ -157,6 +170,18 @@ function ParcelDetails({ id }: { id: string }) {
           </div>
         ) : (
           <ParcelTimeline current={step} scheduledAt={parcel.scheduledAt} />
+        )}
+
+        {tracking && (
+          <LiveTripMap
+            id="parcel-map"
+            pickup={toLatLng(parcel.pickupAddress)}
+            dropoff={toLatLng(parcel.dropoffAddress)}
+            vehicle={location}
+            vehicleKind="bike"
+            caption={location ? "Your rider" : "Waiting for your rider's location"}
+            live={connected}
+          />
         )}
 
         {parcel.rider && !final && <RiderCard rider={parcel.rider} showPhone />}

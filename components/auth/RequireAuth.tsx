@@ -17,7 +17,9 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (status === "unauthenticated") {
-      router.replace(`${routes.login}?next=${encodeURIComponent(pathname)}`);
+      // Keep the query too, e.g. the room and dates on /stay/checkout/.
+      const next = `${pathname}${window.location.search}`;
+      router.replace(`${routes.login}?next=${encodeURIComponent(next)}`);
     }
   }, [status, pathname, router]);
 

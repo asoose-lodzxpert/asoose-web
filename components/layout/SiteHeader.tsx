@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Package, Search, ShoppingBag, UserRound } from "lucide-react";
+import { Search, ShoppingBag, UserRound } from "lucide-react";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { useCart } from "@/lib/cart/cart-provider";
 import { routes } from "@/lib/site";
@@ -11,6 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/shared/Logo";
 import { SearchBox } from "@/components/shop/SearchBox";
 import { CityPicker } from "./CityPicker";
+import { ServicesMenu } from "./ServicesMenu";
 
 export function SiteHeader() {
   const { status } = useAuth();
@@ -44,14 +45,7 @@ export function SiteHeader() {
             </Link>
           )}
 
-          <Link
-            href={routes.send}
-            className="inline-flex h-10 items-center gap-2 rounded-full px-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 lg:px-3"
-            aria-label="Send a package"
-          >
-            <Package className="size-5" aria-hidden />
-            <span className="hidden lg:inline">Send a package</span>
-          </Link>
+          <ServicesMenu />
 
           <button
             type="button"

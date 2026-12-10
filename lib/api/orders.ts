@@ -110,6 +110,8 @@ export const ordersApi = {
       orderId: string | null;
       parcelId?: string | null;
       batchId?: string;
+      rideId?: string | null;
+      bookingId?: string | null;
     }>(
       `/payments/verify/${encodeURIComponent(reference)}`,
       { auth: true },
