@@ -96,7 +96,7 @@ function StoreHeader({ store }: { store: StorefrontDetail }) {
                   />
                   {store.isOpen ? "Open now" : "Closed"}
                 </span>
-                <StoreMeta store={store} showDelivery={false} />
+                <StoreMeta store={store} />
               </div>
             </div>
           </div>

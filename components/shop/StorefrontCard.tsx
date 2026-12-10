@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Bike, Clock, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import type { StorefrontCard as Storefront } from "@/lib/api/catalog";
-import { formatNaira } from "@/lib/format";
 import { links } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { RemoteImage } from "@/components/ui/RemoteImage";
@@ -42,35 +41,12 @@ export function StorefrontCard({ store, className }: { store: Storefront; classN
   );
 }
 
-/** Rating · prep time · delivery fee, skipping whatever the vendor hasn't set. */
-export function StoreMeta({
-  store,
-  className,
-  showDelivery = true,
-}: {
-  store: Pick<Storefront, "rating" | "preparationTime" | "deliveryFee">;
-  className?: string;
-  /** Delivery time and fee; the vendor page leaves them out. */
-  showDelivery?: boolean;
-}) {
+/** The store's rating, or "New" before it has any. */
+export function StoreMeta({ store, className }: { store: Pick<Storefront, "rating">; className?: string }) {
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500", className)}>
-      <span className="inline-flex items-center gap-1">
-        <Star className="size-3.5 fill-accent-400 text-accent-400" aria-hidden />
-        {store.rating > 0 ? store.rating.toFixed(1) : "New"}
-      </span>
-      {showDelivery && store.preparationTime != null && store.preparationTime > 0 && (
-        <span className="inline-flex items-center gap-1">
-          <Clock className="size-3.5" aria-hidden />
-          {store.preparationTime}–{store.preparationTime + 15} min
-        </span>
-      )}
-      {showDelivery && store.deliveryFee != null && (
-        <span className="inline-flex items-center gap-1">
-          <Bike className="size-3.5" aria-hidden />
-          {store.deliveryFee > 0 ? formatNaira(store.deliveryFee) : "Free delivery"}
-        </span>
-      )}
+    <p className={cn("flex items-center gap-1 text-sm text-slate-500", className)}>
+      <Star className="size-3.5 fill-accent-400 text-accent-400" aria-hidden />
+      {store.rating > 0 ? store.rating.toFixed(1) : "New"}
     </p>
   );
 }

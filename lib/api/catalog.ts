@@ -166,8 +166,20 @@ export const productPrice = (product: { price: number | null; basePrice: number 
   product.price ?? product.basePrice;
 
 export const catalogApi = {
-  home: (location: LocationParams, signal?: AbortSignal) =>
-    apiRequest<HomeFeed>("/catalog/home", { query: { ...location, limit: 12 }, signal }),
+  home: async (location: LocationParams, signal?: AbortSignal): Promise<HomeFeed> => {
+    const feed = await apiRequest<Partial<HomeFeed>>("/catalog/home", { query: { ...location, limit: 12 }, signal });
+    // Every list defaults to empty, so a backend that predates a section
+    // (featuredDishes was added later) leaves it out instead of crashing the page.
+    return {
+      storeTypes: feed.storeTypes ?? [],
+      featuredStorefronts: feed.featuredStorefronts ?? [],
+      topRatedStorefronts: feed.topRatedStorefronts ?? [],
+      newStorefronts: feed.newStorefronts ?? [],
+      openNow: feed.openNow ?? [],
+      featuredProducts: feed.featuredProducts ?? [],
+      featuredDishes: feed.featuredDishes ?? [],
+    };
+  },
 
   storefronts: (
     params: LocationParams & { type?: string; isOpen?: boolean; page?: number; limit?: number },
