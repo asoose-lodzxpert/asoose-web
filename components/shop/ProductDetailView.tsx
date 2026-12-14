@@ -9,8 +9,9 @@ import { ApiError } from "@/lib/api/client";
 import { catalogApi, productPrice } from "@/lib/api/catalog";
 import { productToCartItem, storeProductToCartItem } from "@/lib/cart/item-input";
 import { formatNaira } from "@/lib/format";
-import { links } from "@/lib/site";
+import { links, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { BackButton } from "@/components/ui/BackButton";
 import { Container } from "@/components/ui/Container";
 import { RemoteImage } from "@/components/ui/RemoteImage";
 import { AddToCartBar } from "./AddToCartBar";
@@ -70,6 +71,12 @@ export function ProductDetailView() {
                 alt={product.name}
                 eager
                 className="aspect-square w-full bg-white object-contain sm:rounded-3xl sm:ring-1 sm:ring-slate-200"
+              />
+              <BackButton
+                variant="overlay"
+                label={`Back to ${store.name}`}
+                fallbackHref={store.slug ? links.vendor(store.slug) : routes.shop}
+                className="absolute left-4 top-4"
               />
               <ShareButton title={product.name} className="absolute right-4 top-4" />
             </div>

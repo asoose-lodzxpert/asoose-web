@@ -7,8 +7,9 @@ import { CircleX, PackageSearch } from "lucide-react";
 import { ApiError, toErrorMessage } from "@/lib/api/client";
 import { FINAL_PARCEL_STATUSES, parcelsApi } from "@/lib/api/parcels";
 import { formatDateTime } from "@/lib/format";
-import { links } from "@/lib/site";
+import { links, routes } from "@/lib/site";
 import { Alert } from "@/components/ui/Alert";
+import { BackButton } from "@/components/ui/BackButton";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PageSpinner } from "@/components/ui/Spinner";
@@ -22,6 +23,7 @@ export function TrackView() {
   const trackingId = useSearchParams().get("id")?.trim();
   return (
     <Container className="max-w-2xl py-8 sm:py-12">
+      <BackButton fallbackHref={routes.shop} className="mb-6" />
       {trackingId ? <Tracking key={trackingId} trackingId={trackingId} /> : <TrackForm />}
     </Container>
   );

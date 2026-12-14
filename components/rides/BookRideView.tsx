@@ -27,6 +27,7 @@ import { isValidPhone } from "@/lib/delivery/use-send-parcel";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { ChoiceCard, Section } from "@/components/ui/ChoiceCard";
+import { BackButton } from "@/components/ui/BackButton";
 import { Container } from "@/components/ui/Container";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { TextField } from "@/components/ui/TextField";
@@ -182,10 +183,13 @@ export function BookRideView() {
 
   return (
     <Container className="py-6 pb-40 sm:py-10 lg:pb-16">
-      <Link href={routes.rides} className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-ink">
-        <History className="size-4" aria-hidden />
-        My rides
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <BackButton fallbackHref={routes.shop} />
+        <Link href={routes.rides} className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-ink">
+          <History className="size-4" aria-hidden />
+          My rides
+        </Link>
+      </div>
       <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Book a ride</h1>
       <p className="mt-1 text-slate-500">A driver picks you up and takes you anywhere in your city.</p>
 

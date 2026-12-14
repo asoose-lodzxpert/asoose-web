@@ -17,6 +17,7 @@ import {
 import { formatDateTime, formatNaira } from "@/lib/format";
 import { links, routes } from "@/lib/site";
 import { Alert } from "@/components/ui/Alert";
+import { BackButton } from "@/components/ui/BackButton";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Dialog } from "@/components/ui/Dialog";
@@ -111,6 +112,7 @@ function ParcelDetails({ id }: { id: string }) {
   return (
     <Container className="max-w-2xl py-8 sm:py-12">
       <title>{`Delivery ${parcel.trackingId} · Asoose`}</title>
+      <BackButton fallbackHref={routes.deliveries} label="My deliveries" className="mb-3" />
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">

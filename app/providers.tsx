@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api/client";
 import { AuthProvider } from "@/lib/auth/auth-provider";
 import { CartProvider } from "@/lib/cart/cart-provider";
 import { LocationProvider } from "@/lib/location/location-provider";
+import { NavigationHistory } from "@/lib/navigation-history";
 import { ToastProvider } from "@/components/ui/Toast";
 
 function makeQueryClient() {
@@ -31,7 +32,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ToastProvider>
         <AuthProvider>
           <LocationProvider>
-            <CartProvider>{children}</CartProvider>
+            <CartProvider>
+              <NavigationHistory />
+              {children}
+            </CartProvider>
           </LocationProvider>
         </AuthProvider>
       </ToastProvider>

@@ -11,6 +11,7 @@ import { formatNaira } from "@/lib/format";
 import { useLocation } from "@/lib/location/location-provider";
 import { links, routes } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
+import { BackButton } from "@/components/ui/BackButton";
 import { Container } from "@/components/ui/Container";
 import { RemoteImage } from "@/components/ui/RemoteImage";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -74,7 +75,8 @@ export function StaysView() {
   return (
     <>
       <section className="bg-gradient-to-b from-brand-50 to-canvas">
-        <Container className="py-8 sm:py-12">
+        <Container className="py-6 sm:py-10">
+          <BackButton fallbackHref={routes.shop} className="mb-4" />
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">

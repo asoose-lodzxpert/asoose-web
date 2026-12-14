@@ -11,6 +11,7 @@ import type { VendorRef } from "@/lib/cart/guest-cart";
 import { formatNaira } from "@/lib/format";
 import { links } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { BackButton } from "@/components/ui/BackButton";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { RemoteImage } from "@/components/ui/RemoteImage";
@@ -62,6 +63,9 @@ function StoreHeader({ store }: { store: StorefrontDetail }) {
       <div className="relative h-36 overflow-hidden bg-gradient-to-br from-brand-500 to-brand-800 sm:h-60">
         {store.banner && <RemoteImage src={store.banner} alt="" eager className="size-full" />}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
+        <Container className="absolute inset-x-0 top-4">
+          <BackButton variant="overlay" fallbackHref={links.vendors()} />
+        </Container>
       </div>
 
       {/* Details card overlapping the banner, so the name always sits on white. */}

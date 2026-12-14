@@ -8,7 +8,8 @@ import { ApiError } from "@/lib/api/client";
 import { catalogApi } from "@/lib/api/catalog";
 import { dishToCartItem, menuItemToCartItem } from "@/lib/cart/item-input";
 import { formatNaira } from "@/lib/format";
-import { links } from "@/lib/site";
+import { links, routes } from "@/lib/site";
+import { BackButton } from "@/components/ui/BackButton";
 import { Container } from "@/components/ui/Container";
 import { RemoteImage } from "@/components/ui/RemoteImage";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -78,6 +79,12 @@ export function DishDetailView() {
               alt={dish.name}
               eager
               className="aspect-square w-full sm:rounded-3xl md:aspect-[4/3.5]"
+            />
+            <BackButton
+              variant="overlay"
+              label={store ? `Back to ${store.name}` : "Back"}
+              fallbackHref={store?.slug ? links.vendor(store.slug) : routes.shop}
+              className="absolute left-4 top-4"
             />
             <ShareButton title={dish.name} className="absolute right-4 top-4" />
           </div>

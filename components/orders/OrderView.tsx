@@ -9,6 +9,7 @@ import { FINAL_ORDER_STATUSES, ordersApi, type Order } from "@/lib/api/orders";
 import { formatDateTime, formatNaira } from "@/lib/format";
 import { links, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { BackButton } from "@/components/ui/BackButton";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { RemoteImage } from "@/components/ui/RemoteImage";
@@ -82,6 +83,7 @@ function OrderDetails({ orderId }: { orderId: string }) {
   return (
     <Container className="max-w-2xl py-8 sm:py-12">
       <title>{`Order ${order.orderNumber} · Asoose`}</title>
+      <BackButton fallbackHref={routes.orders} label="My orders" className="mb-6" />
 
       <div className="animate-in text-center">
         <span

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CreditCard, Wallet } from "lucide-react";
+import { CreditCard, Wallet } from "lucide-react";
 import { walletApi } from "@/lib/api/addresses";
 import { toErrorMessage } from "@/lib/api/client";
 import { staysApi } from "@/lib/api/stays";
 import { formatDay, formatNaira } from "@/lib/format";
 import { links, routes } from "@/lib/site";
 import { Alert } from "@/components/ui/Alert";
+import { BackButton } from "@/components/ui/BackButton";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ChoiceCard, Section } from "@/components/ui/ChoiceCard";
 import { Container } from "@/components/ui/Container";
@@ -103,13 +104,10 @@ export function StayCheckoutView() {
 
   return (
     <Container className="py-6 pb-40 sm:py-10 lg:pb-16">
-      <button
-        type="button"
-        onClick={() => router.back()}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-ink"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> Back to the stay
-      </button>
+      <BackButton
+        fallbackHref={quote.data?.propertyId ? links.stay(quote.data.propertyId) : routes.stays}
+        label="Back to the stay"
+      />
       <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Confirm booking</h1>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">

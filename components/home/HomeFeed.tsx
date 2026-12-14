@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Hotel, MapPinOff, Pill, ShoppingBasket, Store, UtensilsCrossed, Wine } from "lucide-react";
+import { Hotel, MapPinOff, Pill, ShoppingBasket, Store, UtensilsCrossed, Wine } from "lucide-react";
 import { catalogApi, type StoreType } from "@/lib/api/catalog";
 import { dishToCartItem, productToCartItem } from "@/lib/cart/item-input";
 import { useLocation } from "@/lib/location/location-provider";
 import { links } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { SERVICES } from "@/components/layout/ServicesMenu";
+import { ExploreServices } from "@/components/home/ExploreServices";
 import { ItemCard } from "@/components/shop/ItemCard";
 import { Rail } from "@/components/shop/Rail";
 import { SearchBox } from "@/components/shop/SearchBox";
@@ -74,28 +74,7 @@ export function HomeFeed() {
             </ul>
           )}
 
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-            {SERVICES.map(({ href, icon: Icon, title, text }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className="group flex h-full items-center gap-4 rounded-2xl bg-white p-4 shadow-sm shadow-ink/5 ring-1 ring-slate-200/70 transition-shadow hover:shadow-lg hover:shadow-ink/5"
-                >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-500 text-white">
-                    <Icon className="size-6" aria-hidden />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-ink">{title}</span>
-                    <span className="block text-sm text-slate-500">{text}</span>
-                  </span>
-                  <ArrowRight
-                    className="size-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ExploreServices />
         </Container>
       </section>
 

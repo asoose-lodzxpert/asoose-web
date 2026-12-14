@@ -12,6 +12,7 @@ import { formatDateTime, formatDay, formatNaira } from "@/lib/format";
 import { links, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/ui/Alert";
+import { BackButton } from "@/components/ui/BackButton";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Dialog } from "@/components/ui/Dialog";
@@ -80,10 +81,8 @@ function BookingDetails({ id }: { id: string }) {
   return (
     <Container className="max-w-2xl py-8 sm:py-12">
       <title>{`Booking ${booking.bookingNumber} · Asoose`}</title>
-      <Link href={routes.stayBookings} className="text-sm font-medium text-slate-500 hover:text-ink">
-        My stays
-      </Link>
-      <div className="mt-1 flex flex-wrap items-start justify-between gap-3">
+      <BackButton fallbackHref={routes.stayBookings} label="My stays" />
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {cancelled

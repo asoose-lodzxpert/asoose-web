@@ -13,6 +13,7 @@ import { useLiveTracking } from "@/lib/realtime/live-tracking";
 import { links, routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/ui/Alert";
+import { BackButton } from "@/components/ui/BackButton";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Dialog } from "@/components/ui/Dialog";
@@ -119,6 +120,7 @@ function RideDetails({ id }: { id: string }) {
   return (
     <Container className="max-w-2xl py-8 sm:py-12">
       <title>{`Ride ${ride.trackingId} · Asoose`}</title>
+      <BackButton fallbackHref={routes.rides} label="My rides" className="mb-3" />
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">

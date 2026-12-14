@@ -34,6 +34,7 @@ import { cn } from "@/lib/utils";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { ChoiceCard, Section } from "@/components/ui/ChoiceCard";
+import { BackButton } from "@/components/ui/BackButton";
 import { Container } from "@/components/ui/Container";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { TextField } from "@/components/ui/TextField";
@@ -150,13 +151,16 @@ export function SendParcelView() {
 
   return (
     <Container className="py-6 pb-40 sm:py-10 lg:pb-16">
-      <Link
-        href={routes.deliveries}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-ink"
-      >
-        <Inbox className="size-4" aria-hidden />
-        My deliveries
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <BackButton fallbackHref={routes.shop} />
+        <Link
+          href={routes.deliveries}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-ink"
+        >
+          <Inbox className="size-4" aria-hidden />
+          My deliveries
+        </Link>
+      </div>
       <h1 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Send a package</h1>
       <p className="mt-1 text-slate-500">A rider picks it up and drops it off, anywhere in your city.</p>
 

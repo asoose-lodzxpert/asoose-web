@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, Clock, MapPin, Minus, Plus, Star, Users } from "lucide-react";
+import { Check, Clock, MapPin, Minus, Plus, Star, Users } from "lucide-react";
 import { ApiError } from "@/lib/api/client";
 import { staysApi, type RoomType } from "@/lib/api/stays";
 import { formatNaira } from "@/lib/format";
@@ -12,6 +11,7 @@ import { routes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
+import { BackButton } from "@/components/ui/BackButton";
 import { Container } from "@/components/ui/Container";
 import { RemoteImage } from "@/components/ui/RemoteImage";
 import { PageSpinner } from "@/components/ui/Spinner";
@@ -87,9 +87,7 @@ export function StayDetailView() {
   return (
     <Container className="py-6 sm:py-10">
       <title>{`${property.name} · Asoose stays`}</title>
-      <Link href={routes.stays} className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-ink">
-        <ArrowLeft className="size-4" aria-hidden /> All stays
-      </Link>
+      <BackButton fallbackHref={routes.stays} label="All stays" />
 
       {/* Gallery */}
       <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
